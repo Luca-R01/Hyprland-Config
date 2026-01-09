@@ -1,0 +1,15 @@
+# Warning al 15%
+-w
+30
+
+# Critico al 5%
+-c
+20
+
+# Danger al 2% (notifica "seria")
+-d
+10
+
+# Controllo ogni 60s (minimo)
+-m
+60

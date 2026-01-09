@@ -1,0 +1,24 @@
+[Unit]
+Description=ProtonDrive (rclone)
+AssertPathIsDirectory=%h/ProtonDrive
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/rclone mount ProtonDrive: %h/ProtonDrive \
+  --vfs-cache-mode full \
+  --vfs-cache-max-age 1h \
+  --vfs-read-chunk-size 64M \
+  --vfs-read-chunk-size-limit 512M \
+  --buffer-size 32M \
+  --dir-cache-time 1h \
+  --transfers 8 \
+  --checkers 8 \
+  --tpslimit 10 \
+  --tpslimit-burst 10
+ExecStop=/usr/bin/fusermount -uz %h/ProtonDrive
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=default.target

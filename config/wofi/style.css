@@ -1,0 +1,17 @@
+window {
+	margin: 5px;
+	border: 3px solid #8ab4f8;
+        border-radius: 6px;
+}
+
+#input {
+	margin: 7px;
+}
+
+#inner-box {
+	margin: 7px;
+}
+
+#outer-box {
+	margin: 7px;
+}

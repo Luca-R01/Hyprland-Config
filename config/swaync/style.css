@@ -1,0 +1,43 @@
+/* --- MINIMAL OPAQUE + ACCENT BORDER --- */
+@define-color cc-bg      #1E1E1E;
+@define-color noti-bg    #2C2C2C;
+@define-color border-col #383838;
+@define-color text-color #FFFFFF;
+@define-color text-sub   #AAAAAA;
+@define-color accent     #8ab4f8;
+
+/* Control Center */
+.control-center {
+  background: @cc-bg;
+  border: 3px solid @accent;
+  border-radius: 6px;
+}
+
+/* Popup notifications (floating) */
+.floating-notifications .notification {
+  background: @cc-bg;
+  border: 3px solid @accent;
+  border-radius: 6px;
+}
+
+/* --- Notifications inside the center (history/list) --- */
+.notification-row { margin-bottom: 6px; }
+
+.notification-row .notification {
+  background: @noti-bg;
+  border: 3px solid @accent;
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+/* (opzionale ma carino) bordo accent al passaggio */
+.notification-row:hover .notification {
+  border-color: @accent;
+}
+
+/* Testi (minimal, stile “card”) */
+.summary { color: @text-color; font-weight: 700; font-size: 15px; }
+.body    { color: @text-sub;   font-size: 14px; margin-top: 4px; }
+.time    { color: @text-sub;   font-size: 11px; margin-right: 6px; }
+

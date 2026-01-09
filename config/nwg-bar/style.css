@@ -1,0 +1,31 @@
+window {
+    background-color: rgba(20, 20, 20, 1.0);
+    border-radius: 6px;
+    margin: 0px;
+    border-radius: 6px;
+    border: 3px solid #8ab4f8; 
+}
+
+/* Inner bar container, surrounds buttons */
+#inner-box {
+    background-color: rgba(20, 20, 20, 1.00);
+    border-radius: 0px;
+    padding: 5px;
+    margin: 5px;
+}
+
+button, image {
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+button {
+    padding-left: 10px;
+    padding-right: 10px;
+    margin: 5px;
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}

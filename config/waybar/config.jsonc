@@ -1,0 +1,139 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 4,
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": [],
+    "modules-right": [
+        "custom/updates",
+        "custom/hyprsunset",
+        "backlight",
+        "pulseaudio#mic",
+        "pulseaudio",
+        "bluetooth",
+        "network",
+        "temperature",
+        "battery",
+        "clock"
+    ],
+
+    // --- WORKSPACES ---
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "active-only": false,
+        "on-click": "activate",
+        "format": "{name}"
+    },
+
+    // --- AGGIORNAMENTI ---
+    "custom/updates": {
+        "format": " {} ",
+        "return-type": "json",
+          "interval": 3600,
+          "exec": "~/.config/waybar/scripts/check_updates.sh",
+          "on-click": "xdg-terminal-exec --title=system-update-terminal -- sudo pacman -Syu",
+          "on-click-right": "pkill -RTMIN+8 waybar",
+          "signal": 8
+    },
+
+    // --- LUMINOSITÀ NOTTURNA ---  
+    "custom/hyprsunset": {
+        "format": " {} ",
+        "return-type": "json",
+        "interval": 2,
+        "exec": "~/.config/waybar/scripts/hyprsunset_waybar.sh",
+        "on-click": "systemctl --user is-active hyprsunset -q && systemctl --user stop hyprsunset || systemctl --user start hyprsunset",
+        "signal": 8
+    },
+
+    // --- LUMINOSITÀ ---
+    "backlight": {
+        "format": " {icon} {percent}% ",
+        "format-icons": ["󰃞", "󰃠"],
+        "tooltip": false
+    },
+
+    // --- MICROFONO ---
+    "pulseaudio#mic": {
+        "format": " {format_source} ",
+        "format-source": "󰍬",
+        "format-source-muted": "󰍭 Mute",
+        "on-click": "swayosd-client --input-volume mute-toggle",
+        "tooltip-format": "{source_desc}"
+    },
+
+    // --- AUDIO ---
+    "pulseaudio": {
+        "format": " {icon} {volume}% ",
+        "format-muted": " 󰸈 Mute ",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "swayosd-client --output-volume mute-toggle",
+        "scroll-step": 5
+    },
+
+    // --- BLUETOOTH ---
+    "bluetooth": {
+        "format": "  ",
+        "format-disabled": " 󰂲 OFF ",
+        "format-off": " 󰂲 OFF ",
+        "format-connected": "  {num_connections} ",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "tooltip-format-disabled": "Bluetooth spento",
+        "on-click": "blueman-manager"
+    },
+
+    // --- RETE ---
+    "network": {
+        "format-wifi": " 󰖩 {signalStrength}% ",
+        "format-ethernet": " 󰲝 ",
+        "format-disconnected": "  No Net ",
+        "tooltip-format-wifi": "IF: {ifname}\nSSID: {essid}\nIP: {ipaddr}",
+        "tooltip-format-ethernet": "IF: {ifname}\nIP: {ipaddr}",
+        "tooltip-format-disconnected": "Disconnesso",
+        "on-click": "xdg-terminal-exec --title=nmtui-floating -- nmtui"
+    },
+
+    // --- TEMPERATURA ---
+    "temperature": {
+        "critical-threshold": 80,
+        "format": " 󰔏 {temperatureC}°C ",
+        "tooltip": false
+    },
+
+    // --- BATTERIA ---
+    "battery": {
+        "interval": 10,
+        "states": {
+            "warning": 30, 
+            "critical": 15
+        },
+        "format": " {icon} {capacity}% ",
+        "format-charging": " 󰂄 {capacity}% ",
+        "format-plugged": "  {capacity}% ",
+        "format-full": " 󰂅 {capacity}% ",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "{time} rimanenti\nConsumo: {power}W\nSalute: {health}%",  
+        "tooltip-format-charging": "{time} alla carica completa\nConsumo: {power}W\nSalute: {health}%",
+        "tooltip-format-plugged": "Alimentazione collegata\nSalute: {health}%"
+    },
+
+    // --- OROLOGIO ---
+    "clock": {
+    "format": " 󰃰 {:L%a %d %b %Y  %H:%M} ",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>", 
+    "locale": "it_IT.UTF-8",
+    "on-click": "swaync-client -t -sw",
+    "calendar": {
+        "mode": "month",
+        "format": {
+            "today": "<span color='#8ab4f8'><b><u>{}</u></b></span>"
+        }
+    }
+},
+}

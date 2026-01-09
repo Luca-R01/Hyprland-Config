@@ -1,0 +1,22 @@
+[
+  {
+    "label": "Blocca",
+    "exec": "hyprlock", 
+    "icon": "system-lock-screen"
+  },
+  {
+    "label": "Esci",
+    "exec": "loginctl terminate-session self",
+    "icon": "system-log-out"
+  },
+  {
+    "label": "Riavvia",
+    "exec": "systemctl reboot",
+    "icon": "system-reboot"
+  },
+  {
+    "label": "Spegni",
+    "exec": "systemctl poweroff",
+    "icon": "system-shutdown"
+  }
+]

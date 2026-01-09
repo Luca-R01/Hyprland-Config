@@ -1,0 +1,169 @@
+/* =========================================================
+   Waybar CSS
+   - Palette in cima
+   - Stile globale
+   - Layout moduli (padding/margin)
+   - Stati e colori per modulo
+   ========================================================= */
+
+/* -------------------------
+   Palette
+   ------------------------- */
+@define-color fg                #FFFFFF;
+@define-color surface           #1E1E1E;
+
+@define-color accent            #8ab4f8;   /* highlight (clock, active workspace, updates) */
+@define-color success           #C3E88D;   /* stato ok (network connessa) */
+@define-color danger            #EF5350;   /* error/critical (mute, down, critical) */
+
+@define-color nightlight_on     #FFD1A3;   /* night light attivo */
+@define-color audio             #FFFFFF;   /* audio/mic */
+@define-color battery_charge    #F1FA8C;   /* batteria in carica/full */
+@define-color bt_connected      @accent;   /* bluetooth connesso */
+@define-color temp_ok           #FFFFFF;   /* temperatura “normale” */
+@define-color backlight         #FFFFFF;   /* luminosità */
+
+/* Tooltip */
+@define-color tooltip_bg        @surface;
+@define-color tooltip_fg        @fg;
+@define-color tooltip_border    @accent;
+
+
+/* -------------------------
+   Global
+   ------------------------- */
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrainsMono Nerd Font Propo", monospace;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 0;
+}
+
+/* Barra “neutra”: niente box, solo testo e stati */
+window#waybar {
+  background: black;
+  color: @fg;
+}
+
+
+/* -------------------------
+   Tooltip
+   ------------------------- */
+tooltip {
+  background: @tooltip_bg;
+  color: @tooltip_fg;
+  border: 1px solid @tooltip_border;
+  border-radius: 6px;
+}
+
+
+/* -------------------------
+   Workspaces
+   ------------------------- */
+#workspaces button {
+  padding: 0 6px;
+  margin: 1px 1px;
+  background: transparent;
+  color: @fg;
+  border-radius: 5px;
+}
+
+#workspaces button:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+#workspaces button.active {
+  color: @accent;
+  background: rgba(138,180,248,0.14);
+}
+
+
+/* -------------------------
+   Modules: spacing base
+   ------------------------- */
+#custom-updates,
+#backlight,
+#custom-hyprsunset,
+#pulseaudio,
+#bluetooth,
+#network,
+#temperature,
+#battery,
+#clock {
+  padding: 0 5px;
+  margin: 0 1px;
+  background: transparent;
+  border: none;
+}
+
+
+/* -------------------------
+   Animations (critical blink)
+   ------------------------- */
+@keyframes battery_blink {
+  0%   { color: @danger; }
+  50%  { color: @fg; }        /* più soft: rgba(255,255,255,0.25) */
+  100% { color: @danger; }
+}
+
+@keyframes temp_blink {
+  0%   { color: @danger; }
+  50%  { color: @fg; }        /* più soft: rgba(255,255,255,0.25) */
+  100% { color: @danger; }
+}
+
+
+/* -------------------------
+   Modules: colors / states
+   ------------------------- */
+
+/* Clock */
+#clock { color: @accent; }
+
+/* Backlight */
+#backlight { color: @backlight; }
+
+/* Night light */
+#custom-hyprsunset.active { color: @nightlight_on; }
+#custom-hyprsunset.inactive { color: @danger; }
+
+/* Audio + mic */
+#pulseaudio { color: @audio; }
+#pulseaudio.muted { color: @danger; }
+#pulseaudio.mic { color: @audio; }
+#pulseaudio.mic.source-muted { color: @danger; }
+
+/* Bluetooth */
+#bluetooth.connected { color: @bt_connected; }
+#bluetooth.disabled,
+#bluetooth.off { color: @danger; }
+
+/* Network */
+#network.wifi,
+#network.ethernet,
+#network.linked { color: @success; }
+#network.disconnected { color: @danger; }
+
+/* Battery */
+#battery { color: @fg; }
+#battery.charging,
+#battery.plugged { color: @battery_charge; }
+#battery.full { color: @success; }
+
+#battery.critical:not(.charging) {
+  animation: battery_blink 1s infinite;
+}
+
+/* Temperature */
+#temperature { color: @temp_ok; }
+
+#temperature.critical {
+  animation: temp_blink 1s infinite;
+}
+
+/* Updates */
+#custom-updates.empty { color: @success; }
+#custom-updates.updates { color: @danger; }
+

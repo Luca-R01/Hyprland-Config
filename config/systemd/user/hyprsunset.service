@@ -1,0 +1,13 @@
+[Unit]
+Description=Hyprsunset Blue Light Filter
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+# Sostituisci 3500 con la temperatura che preferisci
+ExecStart=/usr/bin/hyprsunset --temperature 3500
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
